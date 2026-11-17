@@ -248,7 +248,7 @@ export const PROJECTS = deepFreeze([
     ],
     stack: ["Python", "Textual", "Windows ConPTY", "PowerShell", "Automated testing"],
     links: [
-      { label: "GitHub", href: "https://github.com/ChardXBT/Self-Recovering-Automation" }
+      { label: "GitHub", href: "https://github.com/ChardXBT/Supervisor-Public" }
     ]
   },
   {
