@@ -13,6 +13,13 @@ import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs
 const out = "dist/client";
 execSync("vite build", { stdio: "inherit" });
 
+// Inside Lovable's sandbox the build lands in dist/client; elsewhere (a local
+// checkout, Cloudflare Pages CI) the Nitro step writes it to .output/public.
+if (!existsSync(`${out}/index.html`) && existsSync(".output/public/index.html")) {
+  rmSync(out, { recursive: true, force: true });
+  cpSync(".output/public", out, { recursive: true });
+}
+
 cpSync(`${out}/page-not-found/index.html`, `${out}/404.html`);
 rmSync(`${out}/page-not-found`, { recursive: true });
 
