@@ -1,0 +1,206 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-display: "Literata", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --color-accent-ink: var(--accent-ink);
+  --color-uoft: var(--uoft);
+  --shadow-card: var(--shadow-card);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("/assets/fonts/literata-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Brand: bg #efe3d3, surface #f6ede1, text #211b16, accent #9c5b36, U of T #1e3765 */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.919 0.025 74);
+  --foreground: oklch(0.226 0.012 58);
+  --card: oklch(0.948 0.018 77);
+  --card-foreground: oklch(0.226 0.012 58);
+  --popover: oklch(0.948 0.018 77);
+  --popover-foreground: oklch(0.226 0.012 58);
+  --primary: oklch(0.534 0.101 49);
+  --primary-foreground: oklch(0.975 0.01 77);
+  --accent-ink: oklch(0.47 0.095 48);
+  --uoft: oklch(0.334 0.083 263);
+  --secondary: oklch(0.89 0.03 72);
+  --secondary-foreground: oklch(0.226 0.012 58);
+  --muted: oklch(0.89 0.03 72);
+  --muted-foreground: oklch(0.43 0.02 58);
+  --accent: oklch(0.89 0.035 65);
+  --accent-foreground: oklch(0.226 0.012 58);
+  --destructive: oklch(0.52 0.19 27);
+  --destructive-foreground: oklch(0.975 0.01 77);
+  --border: oklch(0.226 0.012 58 / 14%);
+  --input: oklch(0.226 0.012 58 / 20%);
+  --ring: oklch(0.334 0.083 263);
+  --shadow-card: 0 1px 0 oklch(1 0 0 / 60%) inset, 0 12px 30px -18px oklch(0.3 0.04 55 / 45%);
+  --backdrop: oklch(0.2 0.02 55 / 45%);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.2 0.012 58);
+  --foreground: oklch(0.93 0.022 76);
+  --card: oklch(0.245 0.014 58);
+  --card-foreground: oklch(0.93 0.022 76);
+  --popover: oklch(0.245 0.014 58);
+  --popover-foreground: oklch(0.93 0.022 76);
+  --primary: oklch(0.74 0.11 55);
+  --primary-foreground: oklch(0.2 0.012 58);
+  --accent-ink: oklch(0.78 0.1 58);
+  --uoft: oklch(0.78 0.075 263);
+  --secondary: oklch(0.3 0.016 58);
+  --secondary-foreground: oklch(0.93 0.022 76);
+  --muted: oklch(0.3 0.016 58);
+  --muted-foreground: oklch(0.76 0.02 70);
+  --accent: oklch(0.32 0.025 55);
+  --accent-foreground: oklch(0.93 0.022 76);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.2 0.012 58);
+  --border: oklch(0.93 0.022 76 / 13%);
+  --input: oklch(0.93 0.022 76 / 18%);
+  --ring: oklch(0.78 0.075 263);
+  --shadow-card: 0 12px 30px -18px oklch(0 0 0 / 70%);
+  --backdrop: oklch(0.1 0.01 55 / 65%);
+  color-scheme: dark;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+}
+
+@utility reveal {
+  &[data-reveal="hidden"] { opacity: 0; transform: translateY(14px); }
+  &[data-reveal="shown"] { opacity: 1; transform: none; transition: opacity 600ms ease, transform 600ms cubic-bezier(.2,.7,.2,1); }
+}
+
+@utility sheet {
+  margin: auto 0 0 0; width: 100%; max-width: 100%; max-height: 92dvh;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--card); color: var(--card-foreground);
+  border: 1px solid var(--border); padding: 0;
+  @media (min-width: 768px) {
+    margin: auto; width: min(44rem, calc(100% - 3rem)); max-height: 86dvh; border-radius: 1.25rem;
+  }
+  &::backdrop { background: var(--backdrop); backdrop-filter: blur(3px); }
+  &[open] { animation: sheet-in 260ms cubic-bezier(.2,.7,.2,1); }
+}
+
+@keyframes sheet-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+@utility reel-word {
+  display: inline-block;
+  animation: reel-in 420ms cubic-bezier(.2,.7,.2,1);
+}
+@keyframes reel-in { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
