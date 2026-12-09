@@ -1,6 +1,6 @@
 /* SITE */
 Website: https://ericsong.tech/
-Last updated: 2026-10-31
+Last updated: 2026-12-09
 
 /* AUTHOR */
 Name: Eric Song
