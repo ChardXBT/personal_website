@@ -20,14 +20,14 @@ export const DATA_COLLECTION_PROJECTS = deepFreeze([
     scope: "Instagram · Facebook · Discord · OCR · deduplication",
     sourceLabel: "Private source · ChardXBT/social-code-scraper",
     historicalStat: {
-      display: "150+ tracked run snapshots",
+      display: "300+ tracked run snapshots",
       unit: "run/state commits",
       kind: "verified lower bound",
       earliestDate: "2026-05-28",
-      period: "May 28–October 28, 2026",
-      source: "Commit history through 422d93b",
-      method: "Counted 153 commits that record a completed scraper run.",
-      discount: "Rounded down to 150+ and did not describe every snapshot as a completed run.",
+      period: "May 28–December 22, 2026",
+      source: "Commit history through 701aa3c",
+      method: "Counted 304 commits that record a completed scraper run.",
+      discount: "Rounded down to 300+ and did not describe every snapshot as a completed run.",
       confidence: "medium"
     }
   },
@@ -38,13 +38,13 @@ export const DATA_COLLECTION_PROJECTS = deepFreeze([
     scope: "Price comparison · normalization · SQLite · export",
     sourceLabel: "Private source · ChardXBT/csgo-price-checker",
     historicalStat: {
-      display: "3,100+ listings in the latest saved scan",
+      display: "1,900+ listings in the latest saved scan",
       unit: "listing rows",
       kind: "current scope",
       earliestDate: "2026-07-01",
-      period: "Saved October 7, 2026 scan export",
-      source: "exports/latest_scan.csv at f452a16",
-      method: "Counted 3,154 non-header rows in the latest committed CSV export.",
+      period: "Saved December 9, 2026 scan export",
+      source: "exports/latest_scan.csv at a48c43c",
+      method: "Counted 1,996 non-header rows in the latest committed CSV export.",
       discount: "Reported as a current snapshot; overlapping saved exports were not summed.",
       confidence: "high"
     }
@@ -56,13 +56,13 @@ export const DATA_COLLECTION_PROJECTS = deepFreeze([
     scope: "Skins.com · CS.MONEY · SkinSwap · CSFloat · ranked reports",
     sourceLabel: "Private source · ChardXBT/cs-market-arbitrage-bot",
     historicalStat: {
-      display: "680K+ listing checks",
+      display: "1.3M+ listing checks",
       unit: "listings scanned",
       kind: "verified lower bound",
       earliestDate: "2026-08-02",
-      period: "August 2–October 31, 2026",
-      source: "reports/history/*/*-candidates.json at 4dd5e4d",
-      method: "Summed source_checks[].listings_scanned across 54 archived scans (684,358).",
+      period: "August 2–December 22, 2026",
+      source: "reports/history/*/*-candidates.json at cecf7b7",
+      method: "Summed source_checks[].listings_scanned across 95 archived scans (1,310,842).",
       discount: "Rounded down; the same listing seen in several scans counts once per scan.",
       confidence: "high"
     }
@@ -74,13 +74,13 @@ export const DATA_COLLECTION_PROJECTS = deepFreeze([
     scope: "Skinport · conditions · source health · alerts",
     sourceLabel: "Private source · ChardXBT/Skinport_skin_finder",
     historicalStat: {
-      display: "4,100+ archived checks",
+      display: "5,600+ archived checks",
       unit: "Skinport source checks",
       kind: "verified lower bound",
       earliestDate: "2026-06-01",
-      period: "June 1–October 29, 2026",
-      source: "data/past_run_archive.jsonl at dffd59f",
-      method: "Counted 4,164 archived check records whose source is Skinport.",
+      period: "June 1–December 21, 2026",
+      source: "data/past_run_archive.jsonl at ec95218",
+      method: "Counted 5,645 archived check records whose source is Skinport, with duplicate lines dropped.",
       discount: "Rounded down and excluded the current prev_run.json snapshot.",
       confidence: "high"
     }
@@ -92,13 +92,13 @@ export const DATA_COLLECTION_PROJECTS = deepFreeze([
     scope: "CS.Money · normalization · source isolation · alerts",
     sourceLabel: "Shared codebase · ChardXBT/Skinport_skin_finder",
     historicalStat: {
-      display: "20K+ archived checks",
+      display: "28K+ archived checks",
       unit: "CS.Money source checks",
       kind: "verified lower bound",
       earliestDate: "2026-06-01",
-      period: "June 1–October 29, 2026",
-      source: "data/past_run_archive.jsonl at dffd59f",
-      method: "Counted 20,617 archived check records whose source is CS.Money.",
+      period: "June 1–December 21, 2026",
+      source: "data/past_run_archive.jsonl at ec95218",
+      method: "Counted 28,101 archived check records whose source is CS.Money, with duplicate lines dropped.",
       discount: "Rounded down, excluded the current snapshot, and did not treat this stage as a separate codebase.",
       confidence: "high"
     }
@@ -110,13 +110,13 @@ export const DATA_COLLECTION_PROJECTS = deepFreeze([
     scope: "Steam · Playwright · FX normalization · scheduled alerts",
     sourceLabel: "Private source · ChardXBT/steam-market-monitor",
     historicalStat: {
-      display: "9,000+ archived checks",
+      display: "9,200+ archived checks",
       unit: "Steam source checks",
       kind: "verified lower bound",
       earliestDate: "2026-06-01",
-      period: "June 1–September 1, 2026",
-      source: "data/past_run_archive.jsonl at 3613655",
-      method: "Counted 9,059 checks across 99 archived structured run records.",
+      period: "June 1–November 11, 2026",
+      source: "data/past_run_archive.jsonl at a3613a6",
+      method: "Counted 9,262 completed checks across 84 distinct archived run records.",
       discount: "Rounded down and excluded the current prev_run.json snapshot.",
       confidence: "high"
     }
@@ -132,10 +132,10 @@ export const DATA_COLLECTION_PROJECTS = deepFreeze([
       unit: "committed run-log artifacts",
       kind: "verified lower bound",
       earliestDate: "2026-06-02",
-      period: "June 2–October 30, 2026",
-      source: "data/local-logs tree at d907fe9",
-      method: "Counted 48 committed run logs of at least 50 KB without reading encrypted operational state.",
-      discount: "Excluded 27 short, failed, or incomplete log artifacts and did not infer item totals.",
+      period: "June 2–December 8, 2026",
+      source: "data/local-logs tree at 574b4cc",
+      method: "Counted 49 committed run logs of at least 50 KB without reading encrypted operational state.",
+      discount: "Excluded 28 short, failed, or incomplete log artifacts and did not infer item totals.",
       confidence: "medium"
     }
   }
@@ -197,19 +197,19 @@ export const PROJECTS = deepFreeze([
     layout: "ledger",
     categoryLabel: "Trading bots",
     label: "CS Marketplace Operations",
-    listMetric: "US$5K in profit",
+    listMetric: "US$6K in profit",
     description: "Bots that price, buy, list, and sell CS2 items, and pick up where they left off when a trade gets stuck.",
     provenance: "Public architecture and demos · the live system is private",
-    metric: "US$5K",
+    metric: "US$6K",
     metricNote: "Profit",
-    pitch: "One system does the research and the trading. It’s a small crew of live bots, one per job, across CSFloat, CS.MONEY, Skins.com, Steam, and more. Together they’ve made 680K+ listing checks and sold 1,000+ items.",
+    pitch: "One system does the research and the trading. It’s a small crew of live bots, one per job, across CSFloat, CS.MONEY, Skins.com, Steam, and more. Together they’ve made 1.3M+ listing checks and sold 2,000+ items.",
     ledger: [
       { step: "Price", detail: "Checks live prices and submits bounded offers or purchases" },
       { step: "Hold", detail: "Keeps inventory in sync and reprices open orders" },
       { step: "Sell", detail: "Relists items and confirms each sale" },
       { step: "Recover", detail: "Remembers pending actions and double-checks unclear responses before retrying" }
     ],
-    ledgerTotal: { step: "Profit", detail: "US$5K" },
+    ledgerTotal: { step: "Profit", detail: "US$6K" },
     highlights: [
       "Checks live prices and submits bounded offers or purchases",
       "Keeps inventory in sync, reprices orders, relists items, and confirms sales",
@@ -240,11 +240,11 @@ export const PROJECTS = deepFreeze([
       { step: "recover", detail: "crash, outage, closed terminal, machine restart: clean up and carry on" },
       { step: "repeat", detail: "until morning" }
     ],
-    afterword: "The recovery paths are tested against 75+ fault scenarios.",
+    afterword: "The recovery paths are tested against 80+ fault scenarios.",
     highlights: [
       "Coordinates schedules so nothing runs twice or fights over the same resources",
       "A run only counts as successful with fresh evidence that it finished",
-      "Recovers cleanly from crashes, outages, closed terminals, and machine restarts, tested against 75+ fault scenarios"
+      "Recovers cleanly from crashes, outages, closed terminals, and machine restarts, tested against 80+ fault scenarios"
     ],
     stack: ["Python", "Textual", "Windows ConPTY", "PowerShell", "Automated testing"],
     links: [
@@ -258,10 +258,10 @@ export const PROJECTS = deepFreeze([
     categoryLabel: "Monitoring & Data Tools",
     reelLabel: "monitoring tools",
     label: "Monitoring & Data Tools",
-    listMetric: "33K+ archived checks",
+    listMetric: "43K+ archived checks",
     description: "Seven small collectors that watch social feeds and CS2 marketplaces.",
     provenance: "Private repos · only the counts are public",
-    metric: "33K+",
+    metric: "43K+",
     metricNote: "Archived checks across three run archives",
     pitch: "They pull in social posts and marketplace listings, throw out the duplicates, and ping me when something new turns up. Each source watches its own health, so a broken one doesn’t fail quietly.",
     highlights: [],
